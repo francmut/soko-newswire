@@ -1,0 +1,9 @@
+{
+  "name": "soko-newswire",
+  "main": "src/index.mjs",
+  "compatibility_date": "2025-11-01",
+  "build": {"command": "node build.mjs"},
+  "kv_namespaces": [{"binding": "NEWS_STORE"}],
+  "triggers": {"crons": ["0 */2 * * *", "15,30,45 * * * *"]},
+  "observability": {"enabled": true}
+}

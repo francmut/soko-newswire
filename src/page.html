@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A Kenya-first news aggregator covering affairs at home and around the world.">
+<title>SOKO NEWSWIRE</title>
+<style>
+:root{--ink:#142820;--green:#006b4d;--light:#d6f1e5;--line:#dbe4df;--muted:#495d54;--surface:#f4f8f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--surface);font:1rem/1.5 system-ui,sans-serif}a{color:inherit}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #137b61;outline-offset:3px}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+.utility{background:#092b21;color:#d6f1e5;font-size:.875rem}.utility .wrap,.mast .wrap,.nav .wrap,.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.utility .wrap{min-height:37px}.utility strong{letter-spacing:.12em;font-size:.8rem}
+.mast{background:#fff}.mast .wrap{padding:22px 0}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.mark{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--green);color:white;font:700 29px Georgia,serif}.brand b{font:700 clamp(1.6rem,4vw,2.35rem)/1 Georgia,serif;letter-spacing:-.06em}.brand em{font-style:normal;color:var(--green)}
+.search{border:1px solid var(--line);border-radius:6px;padding:9px 12px;width:min(290px,35vw);background:var(--surface);color:var(--ink)}
+.nav{border-block:1px solid var(--line);background:#fff}.nav .wrap{justify-content:flex-start;gap:0;overflow:auto;scrollbar-width:thin}.nav button{flex:none;padding:12px 13px;border:0;border-bottom:3px solid transparent;background:#fff;color:var(--muted);font-size:.9rem;font-weight:650;white-space:nowrap}.nav button[aria-current]{border-bottom-color:var(--green);color:var(--green)}
+main{padding:28px 0 50px}.hero{position:relative;overflow:hidden;border-radius:9px;background:#093f30;color:white;padding:clamp(24px,5vw,56px);min-height:205px;display:flex;align-items:center}.hero:after{content:"";position:absolute;inset:0 0 0 42%;background:repeating-radial-gradient(ellipse at 100% 0%,transparent 0 23px,#83dbb82b 24px 25px,transparent 26px 43px);pointer-events:none}.hero>div{position:relative;z-index:1}.kicker,.tag{font-weight:750;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem}.kicker{color:#a8ebcb}.hero h1{font:700 clamp(2.6rem,7vw,5.1rem)/.98 Georgia,serif;letter-spacing:-.058em;margin:10px 0 14px}.hero p{margin:0;color:#c6e9d8}
+.section-head{margin-top:25px;border-bottom:1px solid var(--line);padding:0 0 10px}.section-head h2{font:700 clamp(1.5rem,4vw,2.05rem)/1.1 Georgia,serif;margin:0}.section-head button,.more{border:1px solid #b3cbbf;border-radius:5px;background:white;color:var(--green);padding:7px 12px;font-weight:700}.section-head button:disabled{cursor:wait;opacity:.6}
+.status{font-size:.875rem;color:var(--muted);min-height:21px;margin:9px 0 14px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:7px;overflow:hidden;display:flex;flex-direction:column;min-height:185px}.card img{display:block;width:100%;height:160px;object-fit:cover;background:var(--light)}.body{padding:17px;display:flex;flex:1;flex-direction:column}.tag{color:var(--green)}.card h3{font:700 1.35rem/1.18 Georgia,serif;letter-spacing:-.02em;margin:8px 0 14px}.card a{text-decoration:none}.card a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.meta{color:var(--muted);font-size:.84rem;margin:auto 0 0}.more{display:block;margin:20px auto 0}.more[hidden]{display:none}.empty{border:1px solid var(--line);background:white;padding:22px;border-radius:7px;margin:0}.empty a{display:inline-block;margin:5px 17px 0 0;color:var(--green)}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.875rem}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.wrap{width:calc(100% - 28px)}.mast .wrap{flex-wrap:wrap;padding:15px 0}.search{width:100%}.grid{grid-template-columns:1fr}.card{min-height:150px}.hero{min-height:170px}}
+</style>
+</head>
+<body>
+<header>
+<div class="utility"><div class="wrap"><strong>KENYA EDITION</strong><time id="today"></time></div></div>
+<div class="mast"><div class="wrap"><a class="brand" href="/" aria-label="SOKO NEWSWIRE home"><span class="mark" aria-hidden="true">S</span><b>SOKO <em>NEWSWIRE</em></b></a><input class="search" type="search" id="search" aria-label="Search loaded headlines" placeholder="Search headlines"></div></div>
+<nav class="nav" aria-label="News sections"><div class="wrap" id="nav"></div></nav>
+</header>
+<main class="wrap">
+<section class="hero"><div><div class="kicker">The news, in one place</div><h1>The Daily Brief</h1><p>Headlines from Kenya, Africa and around the world.</p></div></section>
+<div class="section-head"><h2 id="heading">Top stories</h2><button id="refresh" type="button">Refresh</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p>
+<div id="stories" class="grid" aria-labelledby="heading"></div>
+<div id="empty" class="empty" hidden></div>
+<button id="more" class="more" type="button" hidden>Load more headlines</button>
+<noscript><p>Enable JavaScript to load headlines. You can also visit <a href="https://news.google.com/?hl=en-KE&amp;gl=KE&amp;ceid=KE:en">Google News Kenya</a> or <a href="https://sokodirectory.com/">Soko Directory</a>.</p></noscript>
+</main>
+<footer><div class="wrap">SOKO NEWSWIRE aggregates headlines and credits the publishers behind them.</div></footer>
+<script>
+const labels = {top:'Top stories',soko:'Soko Directory',kenya:'Kenya',politics:'Politics',business:'Business',markets:'Markets',africa:'Africa',world:'World',tech:'Technology',sports:'Sports',health:'Health',science:'Science',climate:'Climate',education:'Education',agriculture:'Agriculture',culture:'Culture & lifestyle'};
+const $ = id => document.getElementById(id);
+const date = new Intl.DateTimeFormat('en-KE',{dateStyle:'full',timeZone:'Africa/Nairobi'});
+const storyDate = new Intl.DateTimeFormat('en-KE',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Nairobi'});
+$('today').textContent = date.format(new Date());
+const nav = $('nav'), search = $('search'), status = $('status'), cards = $('stories'), empty = $('empty'), more = $('more'), refresh = $('refresh');
+let section = Object.hasOwn(labels,location.hash.slice(1)) ? location.hash.slice(1) : 'top';
+let stories = [], limit = 15, request, checked = '', busy = false;
+for (const [key,label] of Object.entries(labels)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.section = key;
+  button.textContent = label;
+  button.onclick = () => { if (section !== key) location.hash = key; };
+  nav.append(button);
+}
+function render() {
+  const query = search.value.trim().toLowerCase();
+  const visible = stories.filter(story => (story.title+' '+story.source+' '+labels[story.section]).toLowerCase().includes(query));
+  cards.replaceChildren();
+  empty.hidden = busy || visible.length > 0;
+  more.hidden = visible.length <= limit;
+  if (!empty.hidden) {
+    empty.textContent = query && stories.length ? 'No headlines match your search.' : 'No recent headlines are available for this desk. Browse the news directly below.';
+    if (!query || !stories.length) {
+      for (const [text,url] of [['Google News Kenya','https://news.google.com/?hl=en-KE&gl=KE&ceid=KE:en'],['Soko Directory','https://sokodirectory.com/'],['BBC News','https://www.bbc.com/news']]) {
+        const link = document.createElement('a'); link.textContent = text; link.href = url; empty.append(link);
+      }
+    }
+  }
+  for (const story of visible.slice(0,limit)) {
+    const article = document.createElement('article');
+    article.className = 'card';
+    if (story.image) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+      image.onerror = () => image.remove();
+      image.src = story.image;
+      article.append(image);
+    }
+    const body = document.createElement('div');
+    body.className = 'body';
+    const tag = document.createElement('div');
+    tag.className = 'tag'; tag.textContent = story.priority ? 'Soko Directory' : labels[story.section];
+    const title = document.createElement('h3');
+    const link = document.createElement('a');
+    link.href = story.url; link.textContent = story.title; link.target = '_blank'; link.rel = 'noopener noreferrer';
+    title.append(link);
+    const meta = document.createElement('p');
+    meta.className = 'meta'; meta.textContent = story.source + ' · ';
+    const time = document.createElement('time');
+    time.dateTime = story.date; time.textContent = storyDate.format(new Date(story.date));
+    meta.append(time);
+    body.append(tag,title,meta); article.append(body); cards.append(article);
+  }
+  status.textContent = busy ? 'Loading headlines…' : (query && stories.length ? visible.length + ' matching headlines · ' : '') + checked;
+}
+async function load(clear) {
+  request?.abort();
+  const current = new AbortController();
+  request = current;
+  if (clear) { stories = []; limit = 15; }
+  $('heading').textContent = labels[section];
+  for (const button of nav.children) {
+    if (button.dataset.section === section) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+  busy = true; refresh.disabled = true; render();
+  try {
+    const response = await fetch('/api/news?section=' + encodeURIComponent(section),{signal:current.signal});
+    if (!response.ok) throw new Error('Feeds unavailable');
+    const data = await response.json();
+    if (request !== current) return;
+    stories = data.stories;
+    checked = data.updatedAt
+      ? 'Last successful check ' + storyDate.format(new Date(data.updatedAt)) + ' EAT' +
+        (data.stale ? ' · Showing saved headlines' : '') +
+        (!data.sokoOnline ? ' · Soko Directory feed delayed' : '') +
+        (data.feedsOnline < data.feedsTotal ? ' · Some feeds unavailable' : '')
+      : 'Waiting for the first scheduled headline refresh.';
+  } catch {
+    if (request !== current) return;
+    checked = stories.length ? 'Refresh unavailable. Showing previously loaded headlines.' : 'The news feeds are temporarily unavailable.';
+  } finally {
+    if (request === current) { busy = false; refresh.disabled = false; render(); }
+  }
+}
+window.addEventListener('hashchange',() => {
+  const next = location.hash.slice(1);
+  section = Object.hasOwn(labels,next) ? next : 'top';
+  load(true);
+});
+search.addEventListener('input',() => { limit = 15; render(); });
+refresh.onclick = () => load(false);
+more.onclick = () => { limit += 15; render(); cards.children[limit-15]?.querySelector('a')?.focus(); };
+load(true);
+setInterval(() => { if (!document.hidden && !busy) load(false); },5 * 60 * 1000);
+</script>
+</body>
+</html>
