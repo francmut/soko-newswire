@@ -1,12 +1,16 @@
 {
-  "name": "soko-newswire",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "build": "node build.mjs",
-    "deploy": "wrangler deploy",
-    "dev": "wrangler dev --test-scheduled"
-  },
-  "devDependencies": {"wrangler": "^4.45.0"},
-  "engines": {"node": ">=22"}
+    "name": "soko-newswire",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.mjs",
+        "deploy": "wrangler deploy",
+        "dev": "wrangler dev --test-scheduled"
+    },
+    "devDependencies": {
+        "wrangler": "^4.45.0"
+    },
+    "engines": {
+        "node": ">=22"
+    }
 }
